@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import { products } from "../data/products";
+---
+
+<Base
+  title="Kakia — a small studio writing Swift, Rust and Effect"
+  description="Kakia is a small studio. We write Swift, Rust and Effect, and fork things we like. Open source: AstroWiki and Kakia DB."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "Kakia", url: "https://kakia.dev/", sameAs: ["https://github.com/kakiadev"] })} />
+  <main>
+    <section class="hero">
+      <h1 class="serif" lang="el">κακία</h1>
+      <div class="intro">
+        <p class="small muted">ka·kí·a — noun. Vice; a bad habit.</p>
+        <p>A small studio. We write Swift, Rust and Effect, and fork things we like.</p>
+      </div>
+    </section>
+    <section id="products">
+      <div class="listhead small muted"><h2>Products</h2><span>{products.length}</span></div>
+      {products.map((p) => {
+        const Tag = p.slug ? "a" : "div";
+        return (
+          <Tag class="row" href={p.slug ? `/${p.slug}` : undefined}>
+            <span class="name serif">{p.name}</span>
+            <span class="desc">{p.summary}</span>
+            <span class:list={["status", { muted: !p.live }]}>{p.live && <span class="dot" />}{p.status}</span>
+          </Tag>
+        );
+      })}
+    </section>
+  </main>
+</Base>

@@ -1,0 +1,16 @@
+name = "kakia-hub"
+main = "worker/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+routes = [
+  { pattern = "kakia.dev", custom_domain = true },
+  { pattern = "www.kakia.dev", custom_domain = true },
+]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "drop-trailing-slash"
+not_found_handling = "404-page"

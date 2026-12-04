@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+const engines = ["PostgreSQL", "MySQL", "SQLite", "MongoDB", "Redis", "ClickHouse", "LibSQL / Turso", "Cloudflare D1"];
+---
+
+<Base
+  title="Kakia DB — a native macOS database client"
+  description="Kakia DB is an open-source, native macOS database client written in Swift. PostgreSQL, MySQL, SQLite, MongoDB, Redis, ClickHouse, Turso and Cloudflare D1."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Kakia DB", applicationCategory: "DeveloperApplication", operatingSystem: "macOS 13 or later", url: "https://kakia.dev/db" })} />
+  <main class="page">
+    <p class="small muted"><a href="/#products">Products</a> / Kakia DB</p>
+    <h1 class="serif">Kakia DB</h1>
+    <p class="lede">A native macOS database client. Swift, AppKit and SwiftUI, not a web page in a wrapper.</p>
+    <p>One explorer for the databases you actually run. Connect, browse the schema, run queries, inspect a row, follow a foreign key and open an ER diagram, all locally, with passwords kept in the macOS Keychain.</p>
+    <p class="actions"><a class="button" href="https://github.com/kakiadev/db">Source on GitHub</a></p>
+    <h2>Databases</h2>
+    <ul class="facts">
+      {engines.map((e) => <li><span>{e}</span><span class="muted">Supported</span></li>)}
+    </ul>
+    <h2>At a glance</h2>
+    <ul class="facts">
+      <li><span>Built with</span><span>Swift, AppKit and SwiftUI</span></li>
+      <li><span>Requires</span><span>macOS 13 or later</span></li>
+      <li><span>License</span><span>MIT</span></li>
+    </ul>
+  </main>
+</Base>

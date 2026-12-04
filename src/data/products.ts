@@ -1,0 +1,33 @@
+export interface Product {
+  name: string;
+  slug?: string;
+  summary: string;
+  status: string;
+  live: boolean;
+  repo?: string;
+}
+
+export const products: Product[] = [
+  {
+    name: "AstroWiki",
+    slug: "wiki",
+    summary: "A MediaWiki-style wiki engine rebuilt on Astro. Runs on Cloudflare Workers and D1.",
+    status: "Open source",
+    live: true,
+    repo: "https://github.com/kakiadev/wiki",
+  },
+  {
+    name: "Kakia DB",
+    slug: "db",
+    summary: "A native macOS database client, written in Swift.",
+    status: "Open source",
+    live: true,
+    repo: "https://github.com/kakiadev/db",
+  },
+  {
+    name: "Rust apps",
+    summary: "Fast, memory-safe tools written in Rust.",
+    status: "Next",
+    live: false,
+  },
+];

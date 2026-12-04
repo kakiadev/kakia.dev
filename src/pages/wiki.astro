@@ -1,18 +1,36 @@
 ---
 import Base from "../layouts/Base.astro";
+const shots = [
+  ["editor", "Editing wikitext"],
+  ["diff", "Comparing two revisions"],
+  ["history", "Page history"],
+  ["recent-changes", "Recent changes"],
+];
 ---
 
 <Base
-  title="AstroWiki — a MediaWiki-style wiki on Cloudflare"
-  description="AstroWiki is an open-source, MediaWiki-style wiki engine rebuilt on Astro in TypeScript. It runs on Cloudflare Workers with its data in D1."
+  title="Kakia Wiki — a MediaWiki-style wiki on Cloudflare"
+  description="Kakia Wiki is an open-source, MediaWiki-style wiki engine rebuilt on Astro in TypeScript. It runs on Cloudflare Workers with its data in D1."
 >
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: "AstroWiki", codeRepository: "https://github.com/kakiadev/wiki", programmingLanguage: "TypeScript", license: "https://spdx.org/licenses/GPL-2.0-or-later.html" })} />
-  <main class="page">
-    <p class="small muted"><a href="/#products">Products</a> / AstroWiki</p>
-    <h1 class="serif">AstroWiki</h1>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: "Kakia Wiki", codeRepository: "https://github.com/kakiadev/wiki", programmingLanguage: "TypeScript", license: "https://spdx.org/licenses/GPL-2.0-or-later.html" })} />
+  <main class="page wide">
+    <p class="small muted"><a href="/#products">Products</a> / Kakia Wiki</p>
+    <h1 class="serif">Kakia Wiki</h1>
     <p class="lede">A MediaWiki-style wiki engine rebuilt on Astro. It runs on Cloudflare Workers, with its data in D1 and files in R2.</p>
     <p>It isn't a port of MediaWiki's PHP. It reimplements the core in TypeScript: wikitext, templates and parser functions, references, history and diffs, accounts and permissions. The database schema follows MediaWiki's naming, so the wiki behaves the way MediaWiki users expect.</p>
     <p class="actions"><a class="button" href="https://github.com/kakiadev/wiki">Source on GitHub</a> <a class="button" href="https://deploy.workers.cloudflare.com/?url=https://github.com/kakiadev/wiki">Deploy to Cloudflare</a></p>
+    <figure class="shot hero-shot">
+      <img src="/screenshots/wiki/article.webp" width="1600" height="1000" alt="An article in Kakia Wiki, with an infobox, a table and the MediaWiki-style layout" fetchpriority="high" />
+    </figure>
+    <h2>Screens</h2>
+    <div class="shots">
+      {shots.map(([file, caption]) => (
+        <figure class="shot">
+          <img src={`/screenshots/wiki/${file}.webp`} width="1600" height="1000" alt={caption} loading="lazy" decoding="async" />
+          <figcaption>{caption}</figcaption>
+        </figure>
+      ))}
+    </div>
     <h2>At a glance</h2>
     <ul class="facts">
       <li><span>Built with</span><span>Astro and TypeScript</span></li>

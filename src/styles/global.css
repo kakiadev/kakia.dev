@@ -56,3 +56,12 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:120px 0 40px;
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 0}
 .button{display:inline-block;padding:10px 16px;border:1px solid var(--strong-rule);font-size:15px}
 .button:hover{background:var(--ink);color:var(--bg);text-decoration:none}
+.page.wide{max-width:none}
+.page.wide>:not(.shot):not(.shots){max-width:760px}
+.shot{margin:56px 0 0}
+.shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rule)}
+.hero-shot{max-width:1200px}
+.shots{display:flex;flex-wrap:wrap;gap:40px 32px;margin-top:32px;max-width:1200px}
+.shots .shot{margin:0;flex:1 1 calc(50% - 16px);min-width:280px}
+.shot figcaption{font-size:14px;color:var(--muted);margin-top:12px}
+.note{margin-top:24px}

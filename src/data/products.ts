@@ -9,7 +9,7 @@ export interface Product {
 
 export const products: Product[] = [
   {
-    name: "AstroWiki",
+    name: "Kakia Wiki",
     slug: "wiki",
     summary: "A MediaWiki-style wiki engine rebuilt on Astro. Runs on Cloudflare Workers and D1.",
     status: "Open source",

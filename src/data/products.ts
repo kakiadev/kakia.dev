@@ -25,6 +25,14 @@ export const products: Product[] = [
     repo: "https://github.com/kakiadev/db",
   },
   {
+    name: "shellrewind",
+    slug: "shellrewind",
+    summary: "Spotify Wrapped, but for your terminal: your year in shell commands. Fully offline.",
+    status: "Open source",
+    live: true,
+    repo: "https://github.com/kakiadev/shellrewind",
+  },
+  {
     name: "Rust apps",
     summary: "Fast, memory-safe tools written in Rust.",
     status: "Next",

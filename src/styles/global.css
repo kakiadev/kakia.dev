@@ -65,3 +65,9 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:120px 0 40px;
 .shots .shot{margin:0;flex:1 1 calc(50% - 16px);min-width:280px}
 .shot figcaption{font-size:14px;color:var(--muted);margin-top:12px}
 .note{margin-top:24px}
+.cmds{list-style:none;margin:0;padding:0}
+.cmds li{display:flex;align-items:baseline;gap:24px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.cmds code{flex:1;font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.cmds span{flex:0 0 auto;font-size:14px;color:var(--muted)}
+.gif-shot{max-width:760px}
+.card-shot{max-width:300px}

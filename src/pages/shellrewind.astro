@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+const shots = [
+  ["total", "How many commands you ran this year"],
+  ["top", "Your top commands"],
+  ["clock", "When you work, and your terminal clock"],
+  ["oops", "Typos, sudo and other moments"],
+  ["persona", "Your terminal personality"],
+  ["summary", "The summary slide, ready to screenshot"],
+];
+const install = [
+  ["uvx shellrewind", "with uv"],
+  ["pipx run shellrewind", "with pipx"],
+  ["curl -fsSL https://raw.githubusercontent.com/kakiadev/shellrewind/main/shellrewind.py | python3 -", "no install"],
+];
+---
+
+<Base
+  title="shellrewind — Spotify Wrapped, but for your terminal"
+  description="shellrewind turns your bash, zsh or fish history into a Wrapped-style year in review, right in your terminal. Fully offline, no dependencies, open source."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "shellrewind", applicationCategory: "DeveloperApplication", operatingSystem: "macOS, Linux", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, codeRepository: "https://github.com/kakiadev/shellrewind", license: "https://spdx.org/licenses/MIT.html" })} />
+  <main class="page wide">
+    <p class="small muted"><a href="/#products">Products</a> / shellrewind</p>
+    <h1 class="serif">shellrewind</h1>
+    <p class="lede">Spotify Wrapped, but for your terminal. Your year in shell commands, as full-screen slides.</p>
+    <p>It reads your shell history and shows what you ran most, your top genres, when you work, your longest streak, your typos and your terminal personality. Everything runs on your machine: nothing is uploaded, and anything that looks like a secret is redacted before it is shown.</p>
+    <p class="actions"><a class="button" href="https://github.com/kakiadev/shellrewind">Source on GitHub</a> <a class="button" href="https://pypi.org/project/shellrewind/">PyPI</a></p>
+    <figure class="shot hero-shot gif-shot">
+      <img src="/screenshots/shellrewind/demo.gif" width="760" height="510" alt="shellrewind playing its slides in a terminal: total commands, top commands, genres and personality" fetchpriority="high" />
+    </figure>
+    <h2>Try it</h2>
+    <ul class="cmds">
+      {install.map(([cmd, how]) => (
+        <li><code>{cmd}</code><span>{how}</span></li>
+      ))}
+    </ul>
+    <p class="small muted note">Use the arrow keys or space to move between slides, and q to quit. <code>shellrewind --print</code> prints everything as plain text.</p>
+    <h2>Slides</h2>
+    <div class="shots">
+      {shots.map(([file, caption]) => (
+        <figure class="shot">
+          <img src={`/screenshots/shellrewind/${file}.webp`} width="1410" height="884" alt={caption} loading="lazy" decoding="async" />
+          <figcaption>{caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <h2>Share it</h2>
+    <p><code>shellrewind --share card.svg</code> saves your year as a story-sized card. Post it with #shellrewind.</p>
+    <figure class="shot card-shot">
+      <img src="/screenshots/shellrewind/card.webp" width="540" height="960" alt="A shellrewind share card with total commands, top command, personality and top five" loading="lazy" decoding="async" />
+    </figure>
+    <h2>At a glance</h2>
+    <ul class="facts">
+      <li><span>Shells</span><span>bash, zsh and fish</span></li>
+      <li><span>Runs on</span><span>macOS and Linux, Python 3.10 or newer</span></li>
+      <li><span>Dependencies</span><span>None. A single file using only the standard library</span></li>
+      <li><span>Privacy</span><span>Fully offline. Secrets are redacted before anything is shown</span></li>
+      <li><span>License</span><span>MIT</span></li>
+    </ul>
+  </main>
+</Base>

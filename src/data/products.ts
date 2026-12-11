@@ -40,10 +40,4 @@ export const products: Product[] = [
     live: true,
     repo: "https://github.com/kakiadev/epicenter",
   },
-  {
-    name: "Rust apps",
-    summary: "Fast, memory-safe tools written in Rust.",
-    status: "Next",
-    live: false,
-  },
 ];

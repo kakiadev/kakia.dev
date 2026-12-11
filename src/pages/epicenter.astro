@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+const skills = [
+  ["epicenter", "Finds the one thing, writes EPICENTER.md with a “done when” check and a Not now list, and builds only that."],
+  ["not-now", "Says no by default. Parks new requests and the agent’s own extras, then gets back to work."],
+  ["make-the-call", "Turns an open debate into one decision, a dated line in EPICENTER.md, and the next step."],
+  ["next-three", "Cuts a long backlog or a twenty-step agent plan down to the next three concrete steps."],
+  ["less-mass", "Audits code or a plan for dependencies, abstractions and files you don’t need, and proposes cuts."],
+  ["rework", "A short, opinionated review of a plan, spec or PR: what to cut, what to finish, what to decide."],
+];
+const install = [
+  ["/plugin marketplace add kakiadev/epicenter", "Claude Code, step 1"],
+  ["/plugin install epicenter@epicenter", "Claude Code, step 2"],
+  ["npx skills add kakiadev/epicenter", "Codex, Cursor, Gemini CLI and others"],
+];
+const file = `# Epicenter
+
+**The one thing:** A freelancer can paste their hours for the month and get a correct invoice PDF.
+
+**Done when:** I paste last month's hours and download a PDF I would send to a client, unedited.
+
+## Not now
+- Accounts (single user, local file)
+- Email sending, currencies, client portal, dark mode
+
+## Decisions
+- 2026-12-11: One JSON file, no database until there are two users.`;
+---
+
+<Base
+  title="Epicenter — keep your AI agent on the one thing"
+  description="Epicenter is a set of open-source agent skills, inspired by Rework, that stop AI coding agents from building everything and keep them on the one thing your product exists for."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareSourceCode", name: "Epicenter", description: "Agent skills that keep AI coding agents on the epicenter of what you are building.", codeRepository: "https://github.com/kakiadev/epicenter", license: "https://spdx.org/licenses/MIT.html" })} />
+  <main class="page wide">
+    <p class="small muted"><a href="/#products">Products</a> / Epicenter</p>
+    <h1 class="serif">Epicenter</h1>
+    <p class="lede">Stay on the one thing. Agent skills that keep your AI on the core of what you are building, instead of building everything it can.</p>
+    <p>Coding agents made features cheap. Ask for an invoicing app and you get accounts, a settings page, dark mode, three export formats and a dashboard, all half working, before a single invoice comes out right. You can’t do everything, but now it is very easy to start everything.</p>
+    <p>Epicenter pushes the other way. It finds the epicenter, builds that properly, parks the rest, and stops when it works. The principles come from <a href="https://basecamp.com/books/rework"><em>Rework</em></a> by Jason Fried and David Heinemeier Hansson.</p>
+    <p class="actions"><a class="button" href="https://github.com/kakiadev/epicenter">Source on GitHub</a></p>
+    <h2>One file</h2>
+    <p>Everything hangs off <code>EPICENTER.md</code> in your project. The agent writes it, reads it at the start of every session, and checks new ideas against it. Anything that “done when” doesn’t need goes to <strong>Not now</strong>: parked and written down, not built a little bit.</p>
+    <pre class="file">{file}</pre>
+    <h2>Before and after</h2>
+    <p class="quote">Build me an invoicing app for freelancers: accounts, clients, time tracking, invoices, PDF export, email sending, Stripe payments, recurring invoices, multi-currency and a dashboard.</p>
+    <p><strong>Without Epicenter</strong>, the agent plans all of it: auth, a twelve-table schema, a dashboard, phases one to nine. Hours of code, and no invoice yet.</p>
+    <p><strong>With Epicenter</strong>, it writes EPICENTER.md: the one thing is turning a month of hours into an invoice PDF you would send as-is. Accounts, email, Stripe, recurring invoices, currencies and the dashboard are parked under Not now, in the order they make sense. Then it builds the invoice.</p>
+    <h2>Skills</h2>
+    <ul class="facts">
+      {skills.map(([name, what]) => (
+        <li><span><code>{name}</code></span><span>{what}</span></li>
+      ))}
+    </ul>
+    <p class="small muted note">Agents use these on their own when they fit, or you can call one by name, for example <code>/epicenter</code> in Claude Code. In Claude Code the plugin also loads EPICENTER.md at the start of every session.</p>
+    <h2>Install</h2>
+    <ul class="cmds">
+      {install.map(([cmd, how]) => (
+        <li><code>{cmd}</code><span>{how}</span></li>
+      ))}
+    </ul>
+    <p class="small muted note">For always-on rules, copy <a href="https://github.com/kakiadev/epicenter/blob/main/AGENTS.md">AGENTS.md</a> into your project root.</p>
+    <h2>At a glance</h2>
+    <ul class="facts">
+      <li><span>Works with</span><span>Claude Code, Codex, Cursor, Gemini CLI and other agents that support Agent Skills</span></li>
+      <li><span>Format</span><span>Plain Markdown skills. Nothing to run, no dependencies</span></li>
+      <li><span>Inspired by</span><span><em>Rework</em> by Jason Fried and David Heinemeier Hansson. Not affiliated with 37signals</span></li>
+      <li><span>License</span><span>MIT</span></li>
+    </ul>
+  </main>
+</Base>

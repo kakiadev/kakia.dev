@@ -33,6 +33,14 @@ export const products: Product[] = [
     repo: "https://github.com/kakiadev/shellrewind",
   },
   {
+    name: "Epicenter",
+    slug: "epicenter",
+    summary: "Agent skills that keep your AI on the one thing you are building, not everything it can.",
+    status: "Open source",
+    live: true,
+    repo: "https://github.com/kakiadev/epicenter",
+  },
+  {
     name: "Rust apps",
     summary: "Fast, memory-safe tools written in Rust.",
     status: "Next",
